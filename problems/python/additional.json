@@ -1,0 +1,60 @@
+{
+  "category": "algorithms",
+  "problems": [
+    {
+      "id": "py-algo-004",
+      "title": "快速排序",
+      "description": "实现快速排序算法。给定一个整数列表，返回排序后的新列表。不要使用内置的 sort() 或 sorted() 函数。",
+      "language": "python",
+      "difficulty": "hard",
+      "tags": ["recursion", "divide-conquer", "sorting"],
+      "test_cases": [
+        {"input": [3, 6, 8, 10, 1, 2, 1], "output": [1, 1, 2, 3, 6, 8, 10]},
+        {"input": [5, 4, 3, 2, 1], "output": [1, 2, 3, 4, 5]},
+        {"input": [1], "output": [1]},
+        {"input": [], "output": []},
+        {"input": [2, -5, 0, 7, 3], "output": [-5, 0, 2, 3, 7]}
+      ],
+      "expected_outputs": null,
+      "starter_code": "def quick_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    # 递归排序并合并\n    pass",
+      "example_solution": "def quick_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quick_sort(left) + middle + quick_sort(right)",
+      "reference_solution": "def quick_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quick_sort(left) + middle + quick_sort(right)"
+    },
+    {
+      "id": "py-algo-005",
+      "title": "最长公共子序列 (LCS)",
+      "description": "编写一个函数 `longest_common_subsequence(text1, text2)`，返回两个字符串的最长公共子序列的长度。",
+      "language": "python",
+      "difficulty": "hard",
+      "tags": ["dynamic-programming", "string"],
+      "test_cases": [
+        {"input": ["abcde", "ace"], "output": 3},
+        {"input": ["abc", "def"], "output": 0},
+        {"input": ["AGGTAB", "GXTXAYB"], "output": 4},
+        {"input": ["", "anything"], "output": 0},
+        {"input": ["same", "same"], "output": 4}
+      ],
+      "expected_outputs": null,
+      "starter_code": "def longest_common_subsequence(text1, text2):\n    m, n = len(text1), len(text2)\n    # dp[i][j] 表示 text1[:i] 和 text2[:j] 的LCS长度\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if text1[i-1] == text2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+      "example_solution": "def longest_common_subsequence(text1, text2):\n    m, n = len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if text1[i-1] == text2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+      "reference_solution": "def longest_common_subsequence(text1, text2):\n    m, n = len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if text1[i-1] == text2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]"
+    },
+    {
+      "id": "py-algo-006",
+      "title": "两数之和（哈希表优化）",
+      "description": "编写一个函数 `two_sum(nums, target)`，在列表中找到两个数，使它们的和等于目标值。返回这两个数的索引。假设只有一个答案。",
+      "language": "python",
+      "difficulty": "hard",
+      "tags": ["hash-table", "two-pointer"],
+      "test_cases": [
+        {"input": {"nums": [2, 7, 11, 15], "target": 9}, "output": [0, 1]},
+        {"input": {"nums": [3, 2, 4], "target": 6}, "output": [1, 2]},
+        {"input": {"nums": [3, 3], "target": 6}, "output": [0, 1]}
+      ],
+      "expected_outputs": null,
+      "starter_code": "def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        # 检查complement是否在seen中\n        pass\n    return null",
+      "example_solution": "def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return null",
+      "reference_solution": "def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return null"
+    }
+  ]
+}

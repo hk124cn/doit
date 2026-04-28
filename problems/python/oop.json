@@ -1,0 +1,58 @@
+{
+  "category": "oop",
+  "problems": [
+    {
+      "id": "py-oop-001",
+      "title": "矩形类",
+      "description": "创建一个 `Rectangle` 类，包含 `width` 和 `height` 属性，以及计算面积的方法 `area()`。",
+      "language": "python",
+      "difficulty": "medium",
+      "tags": ["class", "method", "__init__"],
+      "test_cases": [
+        {"input": {"class": "Rectangle", "args": [3, 4], "method": "area"}, "output": 12},
+        {"input": {"class": "Rectangle", "args": [5, 5], "method": "area"}, "output": 25},
+        {"input": {"class": "Rectangle", "args": [0, 10], "method": "area"}, "output": 0},
+        {"input": {"class": "Rectangle", "args": [10, 2.5], "method": "area"}, "output": 25.0}
+      ],
+      "expected_outputs": null,
+      "starter_code": "class Rectangle:\n    def __init__(self, width, height):\n        # 初始化属性\n        pass\n    \n    def area(self):\n        # 计算面积\n        pass",
+      "example_solution": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    \n    def area(self):\n        return self.width * self.height",
+      "reference_solution": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    \n    def area(self):\n        return self.width * self.height"
+    },
+    {
+      "id": "py-oop-002",
+      "title": "学生类与属性",
+      "description": "创建一个 `Student` 类，包含 `name` 和 `scores` 属性，以及计算平均分的方法 `average_score()`。",
+      "language": "python",
+      "difficulty": "medium",
+      "tags": ["class", "list", "method"],
+      "test_cases": [
+        {"input": {"class": "Student", "args": ["Alice", [85, 90, 88]], "method": "average_score"}, "output": 87.66666666666667},
+        {"input": {"class": "Student", "args": ["Bob", [100, 100, 100]], "method": "average_score"}, "output": 100.0},
+        {"input": {"class": "Student", "args": ["Charlie", []], "method": "average_score"}, "output": null}
+      ],
+      "expected_outputs": null,
+      "starter_code": "class Student:\n    def __init__(self, name, scores):\n        self.name = name\n        self.scores = scores\n    \n    def average_score(self):\n        if not self.scores:\n            return null\n        # 计算平均分\n        pass",
+      "example_solution": "class Student:\n    def __init__(self, name, scores):\n        self.name = name\n        self.scores = scores\n    \n    def average_score(self):\n        if not self.scores:\n            return null\n        return sum(self.scores) / len(self.scores)",
+      "reference_solution": "class Student:\n    def __init__(self, name, scores):\n        self.name = name\n        self.scores = scores\n    \n    def average_score(self):\n        if not self.scores:\n            return null\n        return sum(self.scores) / len(self.scores)"
+    },
+    {
+      "id": "py-oop-003",
+      "title": "银行账户（封装与属性）",
+      "description": "创建一个 `BankAccount` 类，包含私有属性 `_balance`，以及 `deposit(amount)` 和 `withdraw(amount)` 方法。提款时如果余额不足，返回错误信息。",
+      "language": "python",
+      "difficulty": "medium",
+      "tags": ["class", "encapsulation", "validation"],
+      "test_cases": [
+        {"input": {"class": "BankAccount", "args": [100], "method": "deposit", "params": [50]}, "output": 150},
+        {"input": {"class": "BankAccount", "args": [100], "method": "withdraw", "params": [30]}, "output": 70},
+        {"input": {"class": "BankAccount", "args": [100], "method": "withdraw", "params": [150]}, "output": "Insufficient funds"},
+        {"input": {"class": "BankAccount", "args": [0], "method": "deposit", "params": [100]}, "output": 100}
+      ],
+      "expected_outputs": null,
+      "starter_code": "class BankAccount:\n    def __init__(self, initial_balance=0):\n        self._balance = initial_balance\n    \n    def deposit(self, amount):\n        if amount <= 0:\n            return 'Invalid amount'\n        # 存入金额\n        pass\n    \n    def withdraw(self, amount):\n        if amount <= 0:\n            return 'Invalid amount'\n        if amount > self._balance:\n            return 'Insufficient funds'\n        # 取出金额\n        pass\n    \n    def get_balance(self):\n        return self._balance",
+      "example_solution": "class BankAccount:\n    def __init__(self, initial_balance=0):\n        self._balance = initial_balance\n    \n    def deposit(self, amount):\n        if amount <= 0:\n            return 'Invalid amount'\n        self._balance += amount\n        return self._balance\n    \n    def withdraw(self, amount):\n        if amount <= 0:\n            return 'Invalid amount'\n        if amount > self._balance:\n            return 'Insufficient funds'\n        self._balance -= amount\n        return self._balance\n    \n    def get_balance(self):\n        return self._balance",
+      "reference_solution": "class BankAccount:\n    def __init__(self, initial_balance=0):\n        self._balance = initial_balance\n    \n    def deposit(self, amount):\n        if amount <= 0:\n            return 'Invalid amount'\n        self._balance += amount\n        return self._balance\n    \n    def withdraw(self, amount):\n        if amount <= 0:\n            return 'Invalid amount'\n        if amount > self._balance:\n            return 'Insufficient funds'\n        self._balance -= amount\n        return self._balance\n    \n    def get_balance(self):\n        return self._balance"
+    }
+  ]
+}

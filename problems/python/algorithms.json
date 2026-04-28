@@ -1,0 +1,65 @@
+{
+  "category": "algorithms",
+  "problems": [
+    {
+      "id": "py-algo-001",
+      "title": "二分查找",
+      "description": "实现二分查找算法。给定一个已排序的整数列表和一个目标值，返回目标值的索引；如果不存在，返回 -1。必须使用二分查找（时间复杂度 O(log n)）。",
+      "language": "python",
+      "difficulty": "hard",
+      "tags": ["binary-search", "recursion", "iteration", "algorithm"],
+      "test_cases": [
+        {"input": {"nums": [1, 3, 5, 7, 9], "target": 5}, "output": 2},
+        {"input": {"nums": [1, 3, 5, 7, 9], "target": 6}, "output": -1},
+        {"input": {"nums": [], "target": 1}, "output": -1},
+        {"input": {"nums": [2], "target": 2}, "output": 0},
+        {"input": {"nums": [1, 2, 3, 4, 5, 6], "target": 5}, "output": 4},
+        {"input": {"nums": [1, 2, 3, 4, 5, 6], "target": 0}, "output": -1},
+        {"input": {"nums": [1, 2, 3, 4, 5, 6], "target": 7}, "output": -1}
+      ],
+      "expected_outputs": null,
+      "starter_code": "def binary_search(nums, target):\n    left, right = 0, len(nums) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        # 比较nums[mid]和target\n        pass\n    return -1",
+      "example_solution": "def binary_search(nums, target):\n    left, right = 0, len(nums) - 1\n    if not nums:\n        return -1\n    while left <= right:\n        mid = (left + right) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+      "reference_solution": "def binary_search(nums, target):\n    left, right = 0, len(nums) - 1\n    if not nums:\n        return -1\n    while left <= right:\n        mid = (left + right) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1"
+    },
+    {
+      "id": "py-algo-002",
+      "title": "斐波那契数列（动态规划）",
+      "description": "编写一个函数 `fibonacci(n)`，返回斐波那契数列的第 n 项（从第0项开始：F(0)=0, F(1)=1）。要求使用动态规划实现 O(n) 时间复杂度，避免递归造成的栈溢出。",
+      "language": "python",
+      "difficulty": "hard",
+      "tags": ["dynamic-programming", "recursion", "iteration"],
+      "test_cases": [
+        {"input": 0, "output": 0},
+        {"input": 1, "output": 1},
+        {"input": 2, "output": 1},
+        {"input": 10, "output": 55},
+        {"input": 20, "output": 6765}
+      ],
+      "expected_outputs": [0, 1, 1, 55, 6765],
+      "starter_code": "def fibonacci(n):\n    if n <= 0:\n        return 0\n    if n == 1:\n        return 1\n    # 使用迭代/动态规划\n    pass",
+      "example_solution": "def fibonacci(n):\n    if n <= 0:\n        return 0\n    if n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b",
+      "reference_solution": "def fibonacci(n):\n    if n <= 0:\n        return 0\n    if n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b"
+    },
+    {
+      "id": "py-algo-003",
+      "title": "验证有效的括号序列",
+      "description": "编写一个函数 `is_valid_parentheses(s)`，判断只包含 `(`, `)`, `{`, `}`, `[` 和 `]` 的字符串是否为有效的括号序列。",
+      "language": "python",
+      "difficulty": "hard",
+      "tags": ["stack", "matching"],
+      "test_cases": [
+        {"input": "()", "output": true},
+        {"input": "()[]{}", "output": true},
+        {"input": "(]", "output": false},
+        {"input": "([)]", "output": false},
+        {"input": "{[]}", "output": true},
+        {"input": "", "output": true}
+      ],
+      "expected_outputs": [true, true, false, false, true, true],
+      "starter_code": "def is_valid_parentheses(s):\n    stack = []\n    mapping = {')': '(', '}': '{', ']': '['}\n    for char in s:\n        if char in mapping.values():\n            # 左括号入栈\n            pass\n        elif char in mapping:\n            # 右括号，检查栈顶\n            pass\n    # 最后栈应为空\n    pass",
+      "example_solution": "def is_valid_parentheses(s):\n    stack = []\n    mapping = {')': '(', '}': '{', ']': '['}\n    for char in s:\n        if char in mapping.values():\n            stack.append(char)\n        elif char in mapping:\n            if not stack or stack[-1] != mapping[char]:\n                return false\n            stack.pop()\n    return not stack",
+      "reference_solution": "def is_valid_parentheses(s):\n    stack = []\n    mapping = {')': '(', '}': '{', ']': '['}\n    for char in s:\n        if char in mapping.values():\n            stack.append(char)\n        elif char in mapping:\n            if not stack or stack[-1] != mapping[char]:\n                return false\n            stack.pop()\n    return not stack"
+    }
+  ]
+}

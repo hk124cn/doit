@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.venv/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+backend/app.db
+*.log
+uvicorn*.log
+backend_uvicorn.log
+frontend_dev.log
+backend.pid
+frontend.pid
+.env
+*.pid
+test_api.py
+start_backend_final.py
+fix_all_json.py
+fix_json.py
+load_problems.py
+load_problems_simple.py
+load_problems_direct.py
+test_docker.py
+PROJECT_STATUS.md
+
+# Docker
+docker-compose.override.yml

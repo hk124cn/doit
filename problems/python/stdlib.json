@@ -1,0 +1,57 @@
+{
+  "category": "stdlib",
+  "problems": [
+    {
+      "id": "py-stdlib-001",
+      "title": "文件行数统计",
+      "description": "编写一个函数 `count_lines(filename)`，使用 `open()` 和 `readlines()` 统计文件的行数。假设文件存在且可读。",
+      "language": "python",
+      "difficulty": "medium",
+      "tags": ["file-io", "with-statement"],
+      "test_cases": [
+        {"input": {"filename": "test1.txt", "content": "line1\\nline2\\nline3"}, "output": 3},
+        {"input": {"filename": "empty.txt", "content": ""}, "output": 0},
+        {"input": {"filename": "single.txt", "content": "only one line"}, "output": 1}
+      ],
+      "expected_outputs": null,
+      "starter_code": "def count_lines(filename):\n    # 使用 'with open' 读取文件\n    pass",
+      "example_solution": "def count_lines(filename):\n    with open(filename, 'r') as f:\n        lines = f.readlines()\n    return len(lines)",
+      "reference_solution": "def count_lines(filename):\n    with open(filename, 'r') as f:\n        return sum(1 for _ in f)"
+    },
+    {
+      "id": "py-stdlib-002",
+      "title": "解析JSON配置",
+      "description": "编写一个函数 `parse_json(json_string)`，尝试解析JSON字符串，如果解析失败返回 `null`。",
+      "language": "python",
+      "difficulty": "medium",
+      "tags": ["json", "exception-handling"],
+      "test_cases": [
+        {"input": '{"name": "Alice", "age": 30}', "output": {"name": "Alice", "age": 30}},
+        {"input": 'invalid json', "output": null},
+        {"input": '[]', "output": []},
+        {"input": 'null', "output": null}
+      ],
+      "expected_outputs": null,
+      "starter_code": "import json\n\ndef parse_json(json_string):\n    try:\n        # 解析JSON\n        pass\n    except json.JSONDecodeError:\n        return null",
+      "example_solution": "import json\n\ndef parse_json(json_string):\n    try:\n        return json.loads(json_string)\n    except json.JSONDecodeError:\n        return null",
+      "reference_solution": "import json\n\ndef parse_json(json_string):\n    try:\n        return json.loads(json_string)\n    except json.JSONDecodeError:\n        return null"
+    },
+    {
+      "id": "py-stdlib-003",
+      "title": "日期格式化",
+      "description": "编写一个函数 `format_date(dt, template)`，接收一个 `datetime` 对象和格式化模板，返回格式化后的日期字符串。",
+      "language": "python",
+      "difficulty": "medium",
+      "tags": ["datetime", "string-formatting"],
+      "test_cases": [
+        {"input": {"dt": "2024-01-15 14:30:00", "template": "%Y年%m月%d日"}, "output": "2024年01月15日"},
+        {"input": {"dt": "2024-01-15 14:30:00", "template": "%H:%M"}, "output": "14:30"},
+        {"input": {"dt": "2024-01-15 14:30:00", "template": "%Y-%m-%d"}, "output": "2024-01-15"}
+      ],
+      "expected_outputs": null,
+      "starter_code": "from datetime import datetime\n\ndef format_date(dt_str, template):\n    # 将字符串解析为datetime对象，然后格式化\n    dt = datetime.strptime(dt_str, '%Y-%m-%d %H:%M:%S')\n    pass",
+      "example_solution": "from datetime import datetime\n\ndef format_date(dt_str, template):\n    dt = datetime.strptime(dt_str, '%Y-%m-%d %H:%M:%S')\n    return dt.strftime(template)",
+      "reference_solution": "from datetime import datetime\n\ndef format_date(dt_str, template):\n    dt = datetime.strptime(dt_str, '%Y-%m-%d %H:%M:%S')\n    return dt.strftime(template)"
+    }
+  ]
+}

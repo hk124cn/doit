@@ -1,0 +1,98 @@
+{
+  "category": "basics",
+  "problems": [
+    {
+      "id": "py-basics-001",
+      "title": "两数之和",
+      "description": "编写一个函数 `add(a, b)`，接收两个数字参数，返回它们的和。这是一个最简单的算术题，用于熟悉函数定义。",
+      "language": "python",
+      "difficulty": "easy",
+      "tags": ["function", "arithmetic"],
+      "test_cases": [
+        {"input": [1, 2], "output": 3},
+        {"input": [10, 20], "output": 30},
+        {"input": [-5, 5], "output": 0},
+        {"input": [0, 0], "output": 0}
+      ],
+      "expected_outputs": [3, 30, 0, 0],
+      "starter_code": "def add(a, b):\n    # 在这里编写你的代码\n    pass",
+      "example_solution": "def add(a, b):\n    return a + b",
+      "reference_solution": "def add(a, b):\n    return a + b"
+    },
+    {
+      "id": "py-basics-002",
+      "title": "判断奇数",
+      "description": "编写一个函数 `is_odd(n)`，接收一个整数，如果是奇数返回 `true`，否则返回 `false`。",
+      "language": "python",
+      "difficulty": "easy",
+      "tags": ["condition", "modulo"],
+      "test_cases": [
+        {"input": 3, "output": true},
+        {"input": 4, "output": false},
+        {"input": 0, "output": false},
+        {"input": -1, "output": true},
+        {"input": -2, "output": false}
+      ],
+      "expected_outputs": [true, false, false, true, false],
+      "starter_code": "def is_odd(n):\n    # 使用取模运算符判断\n    pass",
+      "example_solution": "def is_odd(n):\n    return n % 2 != 0",
+      "reference_solution": "def is_odd(n):\n    return n % 2 != 0"
+    },
+    {
+      "id": "py-basics-003",
+      "title": "反转字符串",
+      "description": "编写一个函数 `reverse_string(s)`，接收一个字符串，返回它的反转版本。例如输入 `'hello'` 返回 `'olleh'`。",
+      "language": "python",
+      "difficulty": "easy",
+      "tags": ["string", "slicing"],
+      "test_cases": [
+        {"input": "hello", "output": "olleh"},
+        {"input": "Python", "output": "nohtyP"},
+        {"input": "", "output": ""},
+        {"input": "a", "output": "a"},
+        {"input": "12345", "output": "54321"}
+      ],
+      "expected_outputs": ["olleh", "nohtyP", "", "a", "54321"],
+      "starter_code": "def reverse_string(s):\n    # 使用字符串切片或循环\n    pass",
+      "example_solution": "def reverse_string(s):\n    return s[::-1]",
+      "reference_solution": "def reverse_string(s):\n    return s[::-1]"
+    },
+    {
+      "id": "py-basics-004",
+      "title": "判断闰年",
+      "description": "编写一个函数 `is_leap_year(year)`，判断给定年份是否为闰年。闰年规则：能被4整除但不能被100整除，或者能被400整除。",
+      "language": "python",
+      "difficulty": "easy",
+      "tags": ["condition", "calendar"],
+      "test_cases": [
+        {"input": 2000, "output": true},
+        {"input": 1900, "output": false},
+        {"input": 2020, "output": true},
+        {"input": 2021, "output": false},
+        {"input": 2400, "output": true}
+      ],
+      "expected_outputs": [true, false, true, false, true],
+      "starter_code": "def is_leap_year(year):\n    # 根据闰年规则判断\n    pass",
+      "example_solution": "def is_leap_year(year):\n    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)",
+      "reference_solution": "def is_leap_year(year):\n    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)"
+    },
+    {
+      "id": "py-basics-005",
+      "title": "计算阶乘",
+      "description": "编写一个函数 `factorial(n)`，计算非负整数 n 的阶乘（n!）。注意：0! = 1。",
+      "language": "python",
+      "difficulty": "easy",
+      "tags": ["loop", "recursion"],
+      "test_cases": [
+        {"input": 0, "output": 1},
+        {"input": 1, "output": 1},
+        {"input": 5, "output": 120},
+        {"input": 7, "output": 5040}
+      ],
+      "expected_outputs": [1, 1, 120, 5040],
+      "starter_code": "def factorial(n):\n    # 使用循环实现\n    if n < 0:\n        return null\n    result = 1\n    pass",
+      "example_solution": "def factorial(n):\n    if n < 0:\n        return null\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result",
+      "reference_solution": "def factorial(n):\n    if n < 0:\n        return null\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result"
+    }
+  ]
+}
